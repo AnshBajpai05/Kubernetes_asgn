@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: reco-v1
+  namespace: product-demo
+spec:
+  replicas: 9
+  selector:
+    matchLabels:
+      app: reco
+      version: v1
+  template:
+    metadata:
+      labels:
+        app: reco
+        version: v1
+    spec:
+      containers:
+        - name: reco
+          image: backend:v1
+          ports:
+            - containerPort: 5000
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "256Mi"

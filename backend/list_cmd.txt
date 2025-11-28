@@ -1,0 +1,33 @@
+tree backend /F
+
+
+docker build -t backend:v1 -f backend/Dockerfile backend/app_v1
+docker build -t backend:v2 -f backend/Dockerfile backend/app_v2
+
+
+docker images | findstr backend
+
+minikube image load backend:v1
+minikube image load backend:v2
+
+kubectl apply -f k8s/
+
+kubectl port-forward svc/reco-service 8080:80 -n product-demo
+
+kubectl -n product-demo delete pod testpod
+kubectl -n product-demo run testpod --image=curlimages/curl -it -- sh
+
+v1=0; v2=0
+for i in $(seq 1 20); do
+  version=$(curl -s -X POST -H "Content-Type: application/json" \
+    -d '{"query":"gaming laptop"}' \
+    http://reco-service/recommend | grep -o '"version":"v[0-9]"')
+  echo $version
+  [ "$version" = '"version":"v1"' ] && v1=$((v1+1))
+  [ "$version" = '"version":"v2"' ] && v2=$((v2+1))
+done
+echo "----------------------------"
+echo "Total requests: 20"
+echo "v1 responses: $v1"
+echo "v2 responses: $v2"
+echo "----------------------------"

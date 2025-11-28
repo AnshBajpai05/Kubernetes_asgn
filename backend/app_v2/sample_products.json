@@ -1,0 +1,12 @@
+[
+  {"id": "p1", "title": "Gaming Laptop 16GB RAM", "description": "Powerful gaming laptop with RTX GPU and 16GB RAM"},
+  {"id": "p2", "title": "Ultrabook Laptop 8GB", "description": "Slim ultrabook, 8GB RAM, long battery life"},
+  {"id": "p3", "title": "Wireless Mouse", "description": "Ergonomic wireless mouse with long battery"},
+  {"id": "p4", "title": "Mechanical Keyboard", "description": "RGB mechanical keyboard, tactile switches"},
+  {"id": "p5", "title": "Gaming Headset", "description": "Surround sound headset with mic"},
+  {"id": "p6", "title": "USB-C Hub", "description": "6-in-1 USB-C hub with HDMI and Ethernet"},
+  {"id": "p7", "title": "Laptop Sleeve", "description": "Neoprene laptop sleeve 15 inch"},
+  {"id": "p8", "title": "1080p Monitor", "description": "24-inch 1080p IPS monitor"},
+  {"id": "p9", "title": "External SSD 1TB", "description": "Fast portable 1TB SSD"},
+  {"id": "p10", "title": "Webcam 1080p", "description": "1080p webcam with autofocus"}
+]
